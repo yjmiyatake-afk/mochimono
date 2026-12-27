@@ -11,7 +11,19 @@ section{margin:36px 0 0;border-top:1px solid #ccd8d2;padding:20px 4px}section .r
 .actions button:disabled{background:#eee;color:#999;opacity:1;cursor:default}
 #inside{margin-bottom:16px}
 label[hidden]{display:none}
+
+.itemName{font-weight:600}
+#editTitle:focus{outline:none}
+#kind{border:0;min-width:0;margin:0 0 14px;padding:0}
+#kind legend{padding:0;margin-bottom:5px}
+.choice{display:grid;grid-template-columns:1fr 1fr;background:#e9efeb;border-radius:15px;padding:4px;gap:4px}
+.choice label{position:relative;cursor:pointer}
+#kind .choice input{position:absolute;width:1px;height:1px;padding:0;margin:0;opacity:0}
+.choice span{display:grid;place-items:center;min-height:44px;border-radius:12px;font-weight:600}
+.choice input:checked+span{background:#174e45;color:white}
+.choice input:disabled+span{background:#e6e6e6;color:#878787;cursor:default}
+.choice input:focus-visible+span{outline:2px solid #b07d21;outline-offset:1px}
 </style>
 <header><img src="icon.png" alt=""><h1>もちもの</h1></header>
-<nav id="tabs"></nav><input id="query" type="search" placeholder="持ち物・収納場所を検索" oninput="draw()"><main id="view"></main><footer id="foot"></footer><dialog id="dlg"></dialog>
-<script src="app.js?v=3"></script></html>
+<nav id="tabs"></nav><input id="query" type="search" placeholder="持ち物・収納場所を検索" oninput="draw()"><main id="view"></main><footer id="foot"></footer><dialog id="dlg" aria-labelledby="editTitle"></dialog>
+<script src="app.js?v=4"></script></html>

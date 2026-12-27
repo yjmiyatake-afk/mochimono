@@ -18,7 +18,7 @@ function fold(id){closed.has(id)?closed.delete(id):closed.add(id);draw()}
 function tree(x,d=0){
  const a=all(x).filter(y=>!y.f),k=a.filter(y=>y.c).length,id=x.id,hide=closed.has(id)&&!query.value
  if(!path(x).toLowerCase().includes(query.value.trim().toLowerCase())&&!all(x).some(y=>y.n.toLowerCase().includes(query.value.trim().toLowerCase())))return ''
- return `<div class="row"><input aria-label="${esc(x.n)}を選択" type="checkbox" ${!a.length?'disabled':k===a.length?'checked':k?'data-partial':''} onchange="toggle(${id},this.checked)"><button class="name" onclick="${x.f?'fold':'edit'}(${id})">${x.f?(hide?'▸ ':'▾ '):''}${esc(x.n)} ${x.f?`<small>${k}/${a.length}</small>`:''}</button><button aria-label="編集" onclick="edit(${id})">•••</button></div>`+(x.f&&!hide?`<div class="${d<4?'sub':''}">${children(id).map(y=>tree(y,d+1)).join('')}</div>`:'')
+ return `<div class="row"><input aria-label="${esc(x.n)}を選択" type="checkbox" ${!a.length?'disabled':k===a.length?'checked':k?'data-partial':''} onchange="toggle(${id},this.checked)">${x.f?`<button class="name" aria-expanded="${!hide}" onclick="fold(${id})">${hide?'▸ ':'▾ '}${esc(x.n)} <small>${k}/${a.length}</small></button>`:`<span class="name itemName">${esc(x.n)}</span>`}<button aria-label="編集" onclick="edit(${id})">•••</button></div>`+(x.f&&!hide?`<div class="${d<4?'sub':''}">${children(id).map(y=>tree(y,d+1)).join('')}</div>`:'')
 }
 function draw(){
  tabs.innerHTML=['持ち物','外出履歴'].map((n,i)=>`<button class="${i===tab?'on':''}" onclick="go(${i})">${n}</button>`).join('')
@@ -53,13 +53,16 @@ function place(x,p,f,slot){
 }
 function edit(id=0,p=0,folder=false){
  const x=find(id)||{id:Math.max(0,...s.items.map(y=>y.id))+1,p,n:'',f:folder},skip=all(x)
- dlg.innerHTML=`<form id="editor"><h2>${id?'編集・移動':'新しく追加'}</h2>${id&&x.f?'<button type="button" class="soft wide" id="inside">この中に持ち物・収納を追加</button>':''}<label>種類<select id="kind" ${id?'disabled':''}><option value="item">持ち物</option><option value="folder" ${x.f?'selected':''}>収納（カバン・ポケットなど）</option></select></label><label>名前<input required maxlength="80" id="titleInput" value="${esc(x.n)}"></label><label>入れる場所<select id="parentInput"><option value="0">一番上</option>${s.items.filter(y=>y.f&&!skip.includes(y)).map(y=>`<option value="${y.id}" ${x.p===y.id?'selected':''}>${esc(path(y))}</option>`).join('')}</select></label><label id="positionLabel">表示順<select id="position"></select></label>
+ dlg.innerHTML=`<form id="editor"><h2 id="editTitle" tabindex="-1" autofocus>${id?'編集・移動':'新しく追加'}</h2>${id&&x.f?'<button type="button" class="soft wide" id="inside">この中に持ち物・収納場所を追加</button>':''}<fieldset id="kind"><legend>種類</legend><div class="choice">
+ <label><input type="radio" name="kind" value="item" ${!x.f?'checked':id?'disabled':''}><span>持ち物</span></label>
+ <label><input type="radio" name="kind" id="isFolder" value="folder" ${x.f?'checked':id?'disabled':''}><span>収納場所</span></label>
+ </div></fieldset><label>名前<input required maxlength="80" id="titleInput" value="${esc(x.n)}"></label><label>入れる場所<select id="parentInput"><option value="0">一番上</option>${s.items.filter(y=>y.f&&!skip.includes(y)).map(y=>`<option value="${y.id}" ${x.p===y.id?'selected':''}>${esc(path(y))}</option>`).join('')}</select></label><label id="positionLabel">表示順<select id="position"></select></label>
  <div class="actions"><button class="main" type="submit">保存</button><button type="button" onclick="dlg.close()">キャンセル</button><button type="button" class="red" id="del" ${id?'':'disabled'}>削除</button></div></form>`
  function slots(){
   const parent=+$('parentInput').value
   const siblings=children(parent)
   const peers=siblings.filter(y=>y!==x)
-  const index=id&&parent===x.p?siblings.indexOf(x):defaultSlot(peers,$('kind').value==='folder')
+  const index=id&&parent===x.p?siblings.indexOf(x):defaultSlot(peers,$('isFolder').checked)
   $('positionLabel').hidden=!peers.length
   $('position').innerHTML=[...peers,null].map((y,i)=>`<option value="${i}" ${i===index?'selected':''}>${i+1}番目　${y?'「'+esc(y.n)+'」の前':'最後'}</option>`).join('')
  }
@@ -72,7 +75,7 @@ function edit(id=0,p=0,folder=false){
  if(id)$('del').onclick=()=>{if(confirm(x.n+'を削除しますか？'+(skip.length>1?'中身もすべて削除されます。':''))){s.items=s.items.filter(y=>!skip.includes(y));dlg.close();save()}}
  $('editor').onsubmit=async e=>{
  e.preventDefault()
- let n=$('titleInput').value.trim(),p=+$('parentInput').value,f=$('kind').value==='folder'
+ let n=$('titleInput').value.trim(),p=+$('parentInput').value,f=id?x.f:$('isFolder').checked
  if(!n)return alert('名前を入力してください')
  const form=e.target
 
@@ -81,7 +84,7 @@ function edit(id=0,p=0,folder=false){
  for(let a=find(p);a;a=find(a.p))closed.delete(a.id)
  dlg.close();go(0);save()
  }
- dlg.showModal();if(!id)$('titleInput').focus()
+ dlg.showModal();$(id?'editTitle':'titleInput').focus({preventScroll:true})
 }
 const scope=new URL('./',location.href).href
 const ownCache=name=>name.startsWith('mochimono-'+scope+'-')

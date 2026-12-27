@@ -1,8 +1,8 @@
 const prefix='mochimono-'+self.registration.scope+'-'
-const key=prefix+'3'
+const key=prefix+'4'
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(key)
- await c.addAll(['./','./index.html','./app.js?v=3','./icon.png','./app.webmanifest'].map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))
+ await c.addAll(['./','./index.html','./app.js?v=4','./icon.png','./app.webmanifest'].map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))
  await self.skipWaiting()
 })())
 self.onactivate=e=>e.waitUntil((async()=>{
