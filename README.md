@@ -1,0 +1,2 @@
+# mochimono
+packing check list
