@@ -3,7 +3,15 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:620px;background:#f7f6f0;color:#193e36;font:16px/1.55 system-ui;padding:calc(16px + env(safe-area-inset-top)) 16px 120px;overflow-wrap:anywhere}
 header,nav,.row,label.line{display:flex;align-items:center;gap:8px}h1{font-size:24px;flex:1}h2{font-size:19px}img{width:40px;height:40px;object-fit:cover;border-radius:12px}button,input,select{font:inherit;color:inherit;border:0;background:white;border-radius:13px;padding:11px;max-width:100%}button{cursor:pointer;font-weight:600;background:transparent;min-height:44px}button:disabled{opacity:.48}nav{background:#e7ebe4;border-radius:16px;padding:4px;margin:8px 0 18px}nav button{flex:1;font-size:14px;padding:6px}.on,article,dialog{background:white;box-shadow:0 2px 7px #173c3010}article{border-radius:20px;margin:12px 0;padding:10px}input:not([type=checkbox]),select{width:100%;border:1px solid #dce2dc;margin:5px 0 12px}input[type=checkbox]{width:23px;height:23px;accent-color:#16715e;flex:none;margin:9px 5px}.row{min-height:56px;border-bottom:1px solid #edf0eb;gap:2px}.row:last-child{border:0}.name{flex:1;min-width:0;text-align:left;padding:9px 4px}.sub{border-left:2px solid #e4e9df;padding-left:8px;margin-left:15px}.main{background:#174e45;color:white}.soft{background:#deede2}.wide{width:100%}footer{position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:620px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#f7f6f0f5}footer button{padding:16px;border-radius:18px}small,p{font-size:14px;color:#60756e}dialog{border:0;border-radius:22px;color:inherit;width:min(92%,450px);max-height:90dvh}dialog::backdrop{background:#122d2866}summary{cursor:pointer;padding:10px;font-weight:bold}.red{color:#ae4236}label{display:block}progress{width:100%;accent-color:#187060;height:10px}article.empty{text-align:center;padding:28px 14px}.line{padding:8px 0}
-section{margin:36px 0 0;border-top:1px solid #ccd8d2;padding:20px 4px}section .red{border:1px solid #e4bfb8;background:#fff8f5}#usage{display:block;font-weight:650;font-size:20px;margin:6px 0 16px}</style>
+section{margin:36px 0 0;border-top:1px solid #ccd8d2;padding:20px 4px}section .red{border:1px solid #e4bfb8;background:#fff8f5}#usage{display:block;font-weight:650;font-size:20px;margin:6px 0 16px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.actions button{min-width:0;padding:12px 0;font-size:clamp(13px,4vw,16px);white-space:nowrap}
+.actions button:nth-child(2){background:#edf1ef}
+.actions .red{background:#fff0ed}
+.actions button:disabled{background:#eee;color:#999;opacity:1;cursor:default}
+#inside{margin-bottom:16px}
+label[hidden]{display:none}
+</style>
 <header><img src="icon.png" alt=""><h1>もちもの</h1></header>
 <nav id="tabs"></nav><input id="query" type="search" placeholder="持ち物・収納場所を検索" oninput="draw()"><main id="view"></main><footer id="foot"></footer><dialog id="dlg"></dialog>
-<script src="app.js"></script></html>
+<script src="app.js?v=3"></script></html>
